@@ -1,0 +1,27 @@
+{% extends 'taller/base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Eliminar Auto</h5>
+            </div>
+            <div class="card-body text-center">
+                <p class="fs-5">¿Estás seguro que deseas eliminar este auto?</p>
+                <p class="text-muted">{{ auto.marca }} {{ auto.modelo }} — {{ auto.placa }}</p>
+                <p class="text-danger small">Esta acción también eliminará todo su historial de servicios.</p>
+                <form method="POST" class="d-flex justify-content-center gap-3 mt-4">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Sí, eliminar
+                    </button>
+                    <a href="{% url 'detalle_auto' auto.pk %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

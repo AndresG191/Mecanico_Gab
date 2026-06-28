@@ -1,0 +1,87 @@
+{% extends 'taller/base.html' %}
+{% load static %}
+{% block contenido %}
+<div class="position-relative mb-4" style="background-color: whitesmoke;">
+    <img src="{% static 'img/cavalier_ROJO_expanded3.png' %}"
+         alt="Fondo taller"
+         style="width:100%; height:200px; object-fit:cover; object-position: center 50%; border-radius:12px; filter:brightness(0.4);">
+    <div class="position-absolute top-50 start-50 translate-middle text-white text-center">
+        <h2><i class="bi bi-speedometer2"></i> Panel Principal</h2>
+        <p class="mb-0 text-white-50">Bienvenido a Servicio Vazquez</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-car-front"></i> Autos registrados</h5>
+                <h2>{{ total_autos }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-wrench"></i> Servicios realizados</h5>
+                <h2>{{ total_servicios }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h5 class="mb-3">Servicios recientes</h5>
+<div class="accordion" id="serviciosAccordion">
+    {% for servicio in servicios_recientes %}
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#servicio{{ servicio.pk }}"
+                    aria-expanded="false">
+                <div class="d-flex w-100 justify-content-between align-items-center me-3">
+                    <span><strong>{{ servicio.auto.marca }} {{ servicio.auto.modelo }}</strong> — {{ servicio.descripcion|truncatechars:40 }}</span>
+                    <span class="ms-3">
+                        {% if servicio.estado == 'terminado' %}
+                            <span class="badge bg-success">Terminado</span>
+                        {% elif servicio.estado == 'en_proceso' %}
+                            <span class="badge bg-warning text-dark">En proceso</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pendiente</span>
+                        {% endif %}
+                    </span>
+                </div>
+            </button>
+        </h2>
+        <div id="servicio{{ servicio.pk }}" class="accordion-collapse collapse"
+             data-bs-parent="#serviciosAccordion">
+            <div class="accordion-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6 class="text-muted"><i class="bi bi-person"></i> Propietario</h6>
+                        <p class="mb-1"><strong>Nombre:</strong> {{ servicio.auto.propietario }}</p>
+                        <p class="mb-1"><strong>Teléfono:</strong> {{ servicio.auto.telefono }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-muted"><i class="bi bi-car-front"></i> Vehículo</h6>
+                        <p class="mb-1"><strong>Marca:</strong> {{ servicio.auto.marca }} {{ servicio.auto.modelo }}</p>
+                        <p class="mb-1"><strong>Placa:</strong> {{ servicio.auto.placa }}</p>
+                        <p class="mb-1"><strong>Color:</strong> {{ servicio.auto.color }}</p>
+                        <p class="mb-1"><strong>Año:</strong> {{ servicio.auto.año }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-muted"><i class="bi bi-wrench"></i> Servicio</h6>
+                        <p class="mb-1"><strong>Descripción:</strong> {{ servicio.descripcion }}</p>
+                        <p class="mb-1"><strong>Fecha:</strong> {{ servicio.fecha }}</p>
+                        <p class="mb-1"><strong>Costo:</strong> ${{ servicio.costo }}</p>
+                        <p class="mb-1"><strong>Kilometraje:</strong> {{ servicio.kilometraje }} km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="text-center text-muted py-4">No hay servicios registrados aún</div>
+    {% endfor %}
+</div>
+{% endblock %}

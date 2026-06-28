@@ -1,0 +1,56 @@
+{% extends 'taller/base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-pencil"></i>
+                    Editar Servicio — {{ servicio.auto.marca }} {{ servicio.auto.modelo }} ({{ servicio.auto.placa }})
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">{{ field.label }}</label>
+                        {% if field.field.widget.input_type == 'textarea' %}
+                            <textarea name="{{ field.html_name }}"
+                                      class="form-control"
+                                      rows="4">{{ field.value|default:'' }}</textarea>
+                        {% elif field.field.widget.input_type == 'select' %}
+                            <select name="{{ field.html_name }}" class="form-select">
+                                {% for value, label in field.field.choices %}
+                                    <option value="{{ value }}"
+                                        {% if field.value == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        {% else %}
+                            <input type="{{ field.field.widget.input_type }}"
+                                   name="{{ field.html_name }}"
+                                   value="{{ field.value|default:'' }}"
+                                   class="form-control">
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="text-danger small">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Guardar cambios
+                        </button>
+                        <a href="{% url 'detalle_auto' servicio.auto.pk %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
